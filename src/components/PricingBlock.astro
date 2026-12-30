@@ -12,11 +12,11 @@ interface Props {
 }
 
 const defaultRows: PricingRow[] = [
-  { label: "Solo traveler", price: "$150" },
-  { label: "2–4 guests", price: "$180", note: "flat" },
-  { label: "5+ guests", price: "$45", note: "per person" },
-  { label: "Kids 12 & under", price: "Free", highlight: true },
-  { label: "Corporate (10+ guests)", price: "$600", note: "base · +$60/additional" },
+  { label: "Adults", price: "$60" },
+  { label: "Children (ages 6–17)", price: "$30" },
+  { label: "Kids 5 & under", price: "Free", highlight: true },
+  { label: "Private tours", price: "$60", note: "per person · $240 minimum" },
+  { label: "Corporate (up to 10 guests)", price: "$600", note: "+$60 each additional" },
 ];
 
 const { rows = defaultRows, customNote } = Astro.props;

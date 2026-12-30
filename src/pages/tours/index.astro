@@ -3,19 +3,19 @@ import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import PricingBlock from "../../components/PricingBlock.astro";
 import BookingCTA from "../../components/BookingCTA.astro";
-import { tours } from "../../data/tours";
+import { tours, GROUP_MINIMUM } from "../../data/tours";
 ---
 
 <Layout
   title="Walking Tours in Santa Cruz | Walk Santa Cruz"
-  description="Walking tours in Santa Cruz — Surf Walk, Heart of Downtown, and Beach Hill Loop. $45 adults · $30 children · Kids 5 &amp; under free. Book online."
+  description="Walking tours in Santa Cruz — Surf Walk, Heart of Downtown, and Beach Hill Loop. $60 adults · $30 children (ages 6–17) · Kids 5 &amp; under free. Book online or by request."
 >
   <!-- Hero -->
   <section class="container page-header">
     <div class="max-w-3xl mx-auto text-center">
       <h1 class="title-page">Our Tours</h1>
       <p class="text-xl text-muted-foreground leading-relaxed">
-        Three guided tours plus fully custom options. Email us with your preferred tour, date, and group size — we'll confirm availability and get you set up.
+        Three guided tours plus fully custom options. Book the Surf Walk or Heart of Downtown online. For Beach Hill, private and corporate tours, call, text or email us.
       </p>
     </div>
   </section>
@@ -23,7 +23,7 @@ import { tours } from "../../data/tours";
   <!-- Pricing -->
   <section class="container section-flush-top">
     <div class="max-w-2xl mx-auto">
-      <PricingBlock />
+      <PricingBlock customNote={GROUP_MINIMUM} />
     </div>
   </section>
 
@@ -51,7 +51,7 @@ import { tours } from "../../data/tours";
               <p class="text-muted-foreground mb-4 flex-1">{tour.shortDescription}</p>
               <ul class="text-sm text-muted-foreground space-y-1 mb-5 [&_strong]:text-foreground">
                 <li><strong>Duration:</strong> {tour.duration}</li>
-                <li><strong>Availability:</strong> <span set:html={tour.schedule} /></li>
+                <li><strong>Availability:</strong> {tour.schedule}</li>
                 <li><strong>Price:</strong> {tour.price}</li>
               </ul>
               <span class="btn w-full text-center">Explore this tour →</span>
@@ -78,7 +78,8 @@ import { tours } from "../../data/tours";
             </p>
             <ul class="text-sm text-muted-foreground space-y-1 mb-5 [&_strong]:text-foreground">
               <li><strong>Duration:</strong> Flexible</li>
-              <li><strong>Price:</strong> Custom quote</li>
+              <li><strong>Price:</strong> $60 per person, $240 minimum (covers up to 4 people). Groups over 20: contact us for a quote</li>
+              <li><strong>To book:</strong> Call, text or email us</li>
             </ul>
             <span class="btn w-full text-center">Design your tour →</span>
           </div>

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
+import { GROUP_MINIMUM, ACCESSIBILITY } from "../data/tours";
 import faqImage from "../assets/FAQ_IMG_0176.jpg";
 ---
 
@@ -41,10 +42,10 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              The easiest way is to pick a date directly on the <a href="/#book" class="text-primary hover:underline">tour calendar</a>. Choose your tour, select a date, and complete your booking in a few clicks — it takes about two minutes.
+              For the Surf Walk and Heart of Downtown, pick a date directly on the <a href="/#book" class="text-primary hover:underline">tour calendar</a>. Choose your tour, select a date, and complete your booking in a few clicks — it takes about two minutes. Both tours run Saturdays and Sundays, starting January 9, 2027: the Surf Walk at 10am and Heart of Downtown at 1pm.
             </p>
             <p class="mt-4">
-              <strong class="text-foreground">Custom Tours &amp; Corporate Teams:</strong> Email us at <a href="mailto:hello@walksantacruz.com?subject=Tour%20Booking" class="text-primary hover:underline">hello@walksantacruz.com</a> with your preferred tour, date, and group size. We'll confirm availability and arrange payment details directly with you.
+              <strong class="text-foreground">Beach Hill, Private &amp; Corporate Tours:</strong> Call or text <a href="tel:8312752566" class="text-primary hover:underline">831-275-2566</a> or email <a href="mailto:hello@walksantacruz.com?subject=Tour%20Booking" class="text-primary hover:underline">hello@walksantacruz.com</a> with your preferred tour, date, and group size. We'll confirm availability and arrange payment details directly with you.
             </p>
           </div>
         </div>
@@ -57,7 +58,13 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              Adults are $45 and children are $30. Kids 5 and under are always free. All group sizes welcome.
+              Public tours are $60 per adult and $30 per child (ages 6–17). Kids 5 and under are always free. {GROUP_MINIMUM}
+            </p>
+            <p class="mt-4">
+              <strong class="text-foreground">Private tours:</strong> $60 per person, with a $240 minimum that covers up to 4 people. For groups over 20, contact us for a quote.
+            </p>
+            <p class="mt-4">
+              <strong class="text-foreground">Corporate tours:</strong> $600 for up to 10 people, then $60 for each additional person.
             </p>
           </div>
         </div>
@@ -70,7 +77,7 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              For individual and group tours, we arrange payment directly via email after your booking is confirmed. We accept Venmo, Zelle, and other common payment methods.
+              For public tours, you pay by card online when you book through FareHarbor. For private and corporate tours, we arrange payment with you by email after your booking is confirmed, and we accept Venmo, Zelle, and other common payment methods.
             </p>
           </div>
         </div>
@@ -83,7 +90,7 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              We offer three guided tours — the <a href="/tours/surfing-beach-culture" class="text-primary hover:underline">Santa Cruz Surf Walk</a>, <a href="/tours/downtown-mission-hill" class="text-primary hover:underline">Heart of Downtown</a>, and <a href="/tours/beach-hill-loop" class="text-primary hover:underline">Beach Hill Loop</a> — plus <a href="/custom" class="text-primary hover:underline">Custom Tours</a>, where we design a route around your group's interests. For corporate groups and teams, visit the <a href="/corporate" class="text-primary hover:underline">Corporate page</a>.
+              We offer three guided tours — the <a href="/tours/surfing-beach-culture" class="text-primary hover:underline">Santa Cruz Surf Walk: History &amp; Culture Tour</a>, <a href="/tours/downtown-mission-hill" class="text-primary hover:underline">Heart of Downtown Santa Cruz Tour</a>, and <a href="/tours/beach-hill-loop" class="text-primary hover:underline">Beach Hill to Downtown Santa Cruz Loop</a> — plus <a href="/custom" class="text-primary hover:underline">Private Tours</a>, where we design a route around your group's interests. For corporate groups and teams, visit the <a href="/corporate" class="text-primary hover:underline">Corporate page</a>.
             </p>
           </div>
         </div>
@@ -96,7 +103,7 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              Absolutely. All our tours are personal experiences — but if you want something fully tailored to your group, check out our <a href="/custom" class="text-primary hover:underline">Custom Tours page</a> or email us with your vision. We'll design a route around your interests, timeline, and group size.
+              Absolutely. All our tours are personal experiences — but if you want something fully tailored to your group, check out our <a href="/custom" class="text-primary hover:underline">Private Tours page</a> or call, text or email us with your vision. We'll design a route around your interests, timeline, and group size.
             </p>
           </div>
         </div>
@@ -157,10 +164,10 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              All of our tours are suitable for anyone with a moderate activity level — if you're comfortable walking for an hour or two at a relaxed pace, you'll do great.
+              All of our tours are suitable for anyone with a moderate activity level — if you're comfortable walking for 90 minutes at a relaxed pace, you'll do great.
             </p>
             <p class="mt-4">
-              The Heart of Downtown and Beach Hill Loop tours include a tall flight of steps on the route. These can be taken slowly, and there's no rush. For those who prefer to avoid stairs entirely, there's a sidewalk alternative for reaching the top of Mission Hill — just let your guide know and they'll route accordingly. Keep in mind the sidewalk route still involves some incline.
+              The Heart of Downtown and Beach Hill Loop tours include a tall flight of steps on the route. These can be taken slowly, and there's no rush. If you'd prefer to avoid stairs, there's an alternate route, which still involves some incline. Please tell us when booking.
             </p>
             <p class="mt-4">
               The Surf Walk follows paved paths along West Cliff Drive with ocean views the entire way. There is one gentle hill with both an incline and decline, but it's manageable for most activity levels.
@@ -176,10 +183,10 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              Yes! Kids who've joined our tours have genuinely enjoyed the experience — walking around, seeing new places, and picking up on fun facts and stories. Tours work best for children who are comfortable walking for 90 minutes to 2.5 hours depending on the tour.
+              Yes! Kids who've joined our tours have genuinely enjoyed the experience — walking around, seeing new places, and picking up on fun facts and stories. Tours work best for children who are comfortable walking for 90 minutes.
             </p>
             <p class="mt-4">
-              Kids 5 and under are free with a paying adult — no ticket purchase needed for them. Children 6 and up are $30.
+              Kids 5 and under are free with a paying adult — no ticket purchase needed for them. Children ages 6–17 are $30.
             </p>
           </div>
         </div>
@@ -218,7 +225,7 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              If you need to cancel or reschedule, email us as early as possible and we'll do our best to accommodate. We're a small operation and appreciate the heads-up.
+              Full refund if cancelled 24+ hours before tour start time. If you need to cancel or reschedule, email us as early as possible and we'll do our best to accommodate. We're a small operation and appreciate the heads-up.
             </p>
           </div>
         </div>
@@ -244,7 +251,7 @@ import faqImage from "../assets/FAQ_IMG_0176.jpg";
           </h2>
           <div class="prose prose-lg max-w-none text-muted-foreground ml-9">
             <p>
-              All of our tours include some elevation gain. The Heart of Downtown and Beach Hill Loop tours also include stairs — if you'd prefer to avoid them, let your guide know before the tour and they'll route you via sidewalk instead, though that route still has inclines and declines. We'll do our best to make the experience work for you.
+              All three tours: {ACCESSIBILITY} The standard Heart of Downtown and Beach Hill Loop routes include stairs, and all of our routes, including the alternates, have some inclines and declines. We'll do our best to make the experience work for you.
             </p>
           </div>
         </div>

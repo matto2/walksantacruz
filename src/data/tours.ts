@@ -83,12 +83,14 @@ export interface Tour {
 
   // Logistics
   duration: string;
-  price: string; // display string e.g. "$45/person · Kids 12 & under free"
+  price: string; // display string, shared by all public tours (PUBLIC_PRICE)
   adultPrice: number;
   schedule: string;
   meetingPoint: MeetingPoint;
   bookingUrl: string;
   fareharborCalendarId?: string;
+  byRequest?: boolean; // true = no online booking prompt; guests call, text or email
+  analyticsName?: string; // name sent to analytics, if it differs from title
 
   // Detailed Content
   storytelling: string;
@@ -105,6 +107,14 @@ export interface Tour {
   // Related
   relatedTourSlugs: string[];
 }
+
+// Details shared by all three public tours
+export const PUBLIC_PRICE =
+  "$60 adults · $30 children (ages 6–17) · Kids 5 & under free";
+export const GROUP_MINIMUM =
+  "2-person minimum for the first booking on a date. Once a tour has a booking, single guests can join.";
+export const ACCESSIBILITY =
+  "Wheelchair accessible by an alternate route that avoids stairs. Please tell us when booking.";
 
 // Tour Data
 export const tours: Tour[] = [
@@ -153,17 +163,17 @@ export const tours: Tour[] = [
       },
     ],
 
-    duration: "1.5 hours",
-    price: "$45 adults · $30 children · Kids 5 & under free",
-    adultPrice: 45,
-    schedule: "Email <a href=\"mailto:hello@walksantacruz.com\" class=\"underline text-primary\">hello@walksantacruz.com</a> for availability",
+    duration: "90 minutes",
+    price: PUBLIC_PRICE,
+    adultPrice: 60,
+    schedule: "Saturdays and Sundays at 1pm, starting January 9, 2027",
     meetingPoint: {
-      name: "Abbott Square Market, 118 Cooper St, Santa Cruz",
-      url: "https://maps.app.goo.gl/M7uF1gUT19KMFiMW8",
+      name: "Abbott Square Market, 725 Front St, Santa Cruz, CA 95060",
+      url: "https://www.google.com/maps/search/?api=1&query=Abbott+Square+Market,+725+Front+St,+Santa+Cruz,+CA+95060",
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3187.4667898953576!2d-122.02546669999998!3d36.9747896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808e4026125f9a71%3A0x8ba1abfab596ea05!2sAbbott%20Square%20Market!5e0!3m2!1sen!2sus!4v1764894658764!5m2!1sen!2sus",
       appleUrl:
-        "https://maps.apple.com/?address=118%20Cooper%20St,%20Santa%20Cruz,%20CA%2095060",
+        "https://maps.apple.com/?q=Abbott+Square+Market&address=725%20Front%20St,%20Santa%20Cruz,%20CA%2095060",
     },
     bookingUrl:
       "https://fareharbor.com/embeds/book/walksantacruz/items/673407/?full-items=yes",
@@ -250,12 +260,12 @@ export const tours: Tour[] = [
       {
         question: "What fitness level is required for this tour?",
         answer:
-          "This tour involves moderate walking with some stairs and uphill sections, particularly when ascending Mission Hill. The total distance is approximately 1.5 miles. Most people in reasonable health can comfortably complete the tour. We maintain a relaxed pace with regular breaks for storytelling and photos. If you have any mobility concerns, please contact us in advance to discuss potential modifications.",
+          "This tour involves moderate walking with some stairs and uphill sections, particularly when ascending Mission Hill. The total distance is approximately 1.5 miles. Most people in reasonable health can comfortably complete the tour. We maintain a relaxed pace with regular breaks for storytelling and photos. Wheelchair accessible by an alternate route that avoids stairs. Please tell us when booking.",
       },
       {
         question: "Is the tour suitable for children?",
         answer:
-          "Yes! Children are welcome and kids 12 and under are free with a paying adult. Our guides are experienced at engaging younger visitors with interesting stories, fun facts, and interactive elements. However, please note that the tour involves about 90 minutes of walking and some stairs. We recommend this tour for children ages 6 and up who are comfortable walking for extended periods.",
+          "Yes! Children are welcome. Children ages 6–17 are $30, and kids 5 and under are free with a paying adult. Our guides are experienced at engaging younger visitors with interesting stories, fun facts, and interactive elements. However, please note that the tour involves about 90 minutes of walking and some stairs. We recommend this tour for children ages 6 and up who are comfortable walking for extended periods.",
       },
       {
         question: "What happens if it rains or the weather is bad?",
@@ -265,17 +275,17 @@ export const tours: Tour[] = [
       {
         question: "Can I book a private tour for my group?",
         answer:
-          "Absolutely! We love hosting custom tours for solo travelers, couples, families, friend groups, corporate teams, or special occasions. Tours can be customized to your interests and vision. Contact us at hello@walksantacruz.com or call 831-275-2566 to arrange your experience. Check out our Custom Tours page for more ideas and inspiration.",
+          "Absolutely! We love hosting custom tours for solo travelers, couples, families, friend groups, corporate teams, or special occasions. Tours can be customized to your interests and vision. Call or text 831-275-2566, or email hello@walksantacruz.com to arrange your experience. Check out our Custom Tours page for more ideas and inspiration.",
       },
       {
         question: "Is the tour wheelchair or stroller accessible?",
         answer:
-          "Yes! We offer a wheelchair-friendly alternate route that avoids stairs while still capturing the essence of downtown Santa Cruz history. This accessible route includes some gentle hills but provides the same engaging stories and beautiful sights. Please let us know when booking that you need the accessible route so we can plan accordingly. We're happy to discuss any specific mobility needs - just contact us at hello@walksantacruz.com or call 831-275-2566.",
+          "Yes! Wheelchair accessible by an alternate route that avoids stairs. Please tell us when booking. The alternate route includes some gentle hills but provides the same engaging stories and beautiful sights. We're happy to discuss any specific mobility needs - just contact us at hello@walksantacruz.com or call 831-275-2566.",
       },
       {
         question: "Where do we meet and is parking available?",
         answer:
-          "We meet at Abbott Square Market in downtown Santa Cruz. There are several parking options nearby: the Locust Street Garage (often the most convenient), metered street parking on side streets, and the Cedar Street Garage. We recommend arriving 10-15 minutes early to find parking. The meeting point is also accessible by Santa Cruz Metro buses if you prefer public transportation.",
+          "We meet at Abbott Square Market, 725 Front St, Santa Cruz, CA 95060. There are several parking options nearby: the Locust Street Garage (often the most convenient), metered street parking on side streets, and the Cedar Street Garage. We recommend arriving 10-15 minutes early to find parking. The meeting point is also accessible by Santa Cruz Metro buses if you prefer public transportation.",
       },
       {
         question: "Can I take photos during the tour?",
@@ -290,7 +300,7 @@ export const tours: Tour[] = [
     ],
 
     seoTitle:
-      "Downtown Santa Cruz & Mission Hill Walking Tour | Walk Santa Cruz",
+      "Heart of Downtown Santa Cruz Tour | Walk Santa Cruz",
     seoDescription:
       "Explore Santa Cruz history, Victorian architecture, and Mission Hill on a guided 90-minute walking tour. Small groups, expert local guides, fascinating stories. Book your tour today!",
     keywords: [
@@ -364,11 +374,11 @@ export const tours: Tour[] = [
     ],
 
     duration: "90 minutes",
-    price: "$45 adults · $30 children · Kids 5 & under free",
-    adultPrice: 45,
-    schedule: "Email <a href=\"mailto:hello@walksantacruz.com\" class=\"underline text-primary\">hello@walksantacruz.com</a> for availability",
+    price: PUBLIC_PRICE,
+    adultPrice: 60,
+    schedule: "By request only — call, text or email us",
     meetingPoint: {
-      name: "Patio outside of the Ideal Bar & Grill, 106 Beach St — at the foot of the Santa Cruz Wharf",
+      name: "Patio outside Ideal Bar & Grill, 106 Beach St, Santa Cruz, CA 95060 — at the foot of the Santa Cruz Wharf",
       url: "https://www.google.com/maps/search/?api=1&query=Ideal+Bar+%26+Grill,+106+Beach+St,+Santa+Cruz,+CA+95060",
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3187.972539412074!2d-122.02585502375406!3d36.96271267220125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808e6a9a6826b637%3A0x4ee382bbecb26cc7!2sIdeal%20Bar%20%26%20Grill!5e0!3m2!1sen!2sus!4v1777779736225!5m2!1sen!2sus",
@@ -378,6 +388,7 @@ export const tours: Tour[] = [
     bookingUrl:
       "https://fareharbor.com/embeds/book/walksantacruz/items/686749/?full-items=yes",
     fareharborCalendarId: "686749",
+    byRequest: true,
 
     storytelling:
       "A 90-minute, roughly 2-mile loop through two of Santa Cruz's most distinctive neighborhoods — starting at the beach and winding your way back through downtown. Start at the beach and walk up through Beach Hill's historic estates, descend via a hidden staircase locals love, then explore downtown's vibrant streets and architectural gems — Victorian, Craftsman, and Art Deco buildings that survived earthquake and fire. Loop back through the stately Walnut Avenue Victorian neighborhood to complete the journey. On some tours, we've been spontaneously invited inside a historic Victorian-era home — that's the kind of thing that only happens in small groups with a local guide. You'll discover stories of wealthy families who built summer retreats here, how the Beach Boardwalk shaped the city, and how earthquakes and economic shifts transformed Santa Cruz. Perfect for history enthusiasts who want a focused deep-dive into two of the city's most storied neighborhoods.",
@@ -442,7 +453,7 @@ export const tours: Tour[] = [
       {
         question: "What fitness level do I need?",
         answer:
-          "This 90-minute tour covers approximately 2 miles with some elevation change — hills and a staircase or two. We keep a relaxed pace with regular stops for storytelling and photos. Most people in reasonable health handle it comfortably. If you have mobility concerns, feel free to reach out before booking.",
+          "This 90-minute tour covers approximately 2 miles with some elevation change — hills and a staircase or two. We keep a relaxed pace with regular stops for storytelling and photos. Most people in reasonable health handle it comfortably. Wheelchair accessible by an alternate route that avoids stairs. Please tell us when booking.",
       },
       {
         question:
@@ -453,17 +464,17 @@ export const tours: Tour[] = [
       {
         question: "Is this tour family-friendly?",
         answer:
-          "Yes, children are welcome and kids 12 and under are free with a paying adult! It's best suited for children age 8 and up who are comfortable with walking and a few hills. Our guides are skilled at engaging younger participants. For families with younger kids, we recommend a private tour that we can customize to your needs.",
+          "Yes, children are welcome! Children ages 6–17 are $30, and kids 5 and under are free with a paying adult. It's best suited for children age 8 and up who are comfortable with walking and a few hills. Our guides are skilled at engaging younger participants. For families with younger kids, we recommend a private tour that we can customize to your needs.",
       },
       {
         question: "What time should I arrive and where exactly do we meet?",
         answer:
-          "We'll confirm the exact meeting time and location when you book. We meet at the patio outside of the Ideal Bar & Grill, 106 Beach St — at the foot of the Santa Cruz Wharf. Look for your guide with a Walk Santa Cruz sign. Parking is available along nearby streets — we recommend arriving 15-20 minutes early.",
+          "We'll confirm the exact meeting time and location when you book. We meet at the patio outside Ideal Bar & Grill, 106 Beach St, Santa Cruz, CA 95060 — at the foot of the Santa Cruz Wharf. Look for your guide with a Walk Santa Cruz sign. Parking is available along nearby streets — we recommend arriving 15-20 minutes early.",
       },
       {
         question: "What if I need to leave the tour early?",
         answer:
-          "While we hope you'll stay for the full experience, we understand that sometimes plans change. Since this is a loop tour starting and ending near the beach, you're welcome to depart at any point. Just let your guide know. However, please note that we cannot provide refunds for partial participation. If you're unsure about the tour length, consider booking one of our shorter tours instead.",
+          "While we hope you'll stay for the full experience, we understand that sometimes plans change. Since this is a loop tour starting and ending near the beach, you're welcome to depart at any point. Just let your guide know. However, please note that we cannot provide refunds for partial participation.",
       },
       {
         question: "Can I bring my dog?",
@@ -482,7 +493,7 @@ export const tours: Tour[] = [
       },
     ],
 
-    seoTitle: "Beach Hill to Downtown Santa Cruz Loop Walking Tour | Walk Santa Cruz",
+    seoTitle: "Beach Hill to Downtown Santa Cruz Loop | Walk Santa Cruz",
     seoDescription:
       "90-minute Santa Cruz walking tour from Beach Hill through downtown. Explore historic estates, Victorian architecture, hidden staircases, and the stories that shaped the city.",
     keywords: [
@@ -500,7 +511,8 @@ export const tours: Tour[] = [
 
   {
     slug: "surfing-beach-culture",
-    title: "Santa Cruz Surf Walk - History & Culture Tour",
+    title: "Santa Cruz Surf Walk: History & Culture Tour",
+    analyticsName: "Santa Cruz Surf Walk - History & Culture Tour",
     shortDescription:
       "Experience Santa Cruz through its surf history, beach culture, and coastal wildlife on a fun 90-minute guided walk along the waterfront.",
     longDescription:
@@ -559,11 +571,11 @@ export const tours: Tour[] = [
     ],
 
     duration: "90 minutes",
-    price: "$45 adults · $30 children · Kids 5 & under free",
-    adultPrice: 45,
-    schedule: "Email <a href=\"mailto:hello@walksantacruz.com\" class=\"underline text-primary\">hello@walksantacruz.com</a> for availability",
+    price: PUBLIC_PRICE,
+    adultPrice: 60,
+    schedule: "Saturdays and Sundays at 10am, starting January 9, 2027",
     meetingPoint: {
-      name: "Patio outside of the Ideal Bar & Grill, 106 Beach St — at the foot of the Santa Cruz Wharf",
+      name: "Patio outside Ideal Bar & Grill, 106 Beach St, Santa Cruz, CA 95060 — at the foot of the Santa Cruz Wharf",
       url: "https://www.google.com/maps/search/?api=1&query=Ideal+Bar+%26+Grill,+106+Beach+St,+Santa+Cruz,+CA+95060",
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3187.972539412074!2d-122.02585502375406!3d36.96271267220125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808e6a9a6826b637%3A0x4ee382bbecb26cc7!2sIdeal%20Bar%20%26%20Grill!5e0!3m2!1sen!2sus!4v1777779736225!5m2!1sen!2sus",
@@ -674,7 +686,7 @@ export const tours: Tour[] = [
       {
         question: "What's the terrain like? Is it hilly?",
         answer:
-          "The route follows paved paths along West Cliff Drive and the beach — you can see the ocean the entire time. There is one notable hill, but the views make it worth it. The main considerations are distance (about 2 miles over 90 minutes) and potential coastal winds. If you can comfortably walk for 90 minutes, you'll be fine.",
+          "The route follows paved paths along West Cliff Drive and the beach — you can see the ocean the entire time. There is one notable hill, but the views make it worth it. The main considerations are distance (about 2 miles over 90 minutes) and potential coastal winds. If you can comfortably walk for 90 minutes, you'll be fine. Wheelchair accessible by an alternate route that avoids stairs. Please tell us when booking.",
       },
       {
         question: "What if there are no surfers out when we visit?",
@@ -694,7 +706,7 @@ export const tours: Tour[] = [
       {
         question: "Is this tour appropriate for children?",
         answer:
-          "Yes! Kids often love this tour because there's so much to see — surfers, sea lions, waves, and more. There is one hill along the route, but no stairs, and we keep a relaxed pace. Children are $30 per ticket; kids 5 and under are free with a paying adult. Children who are interested in the ocean, animals, or surfing will be especially engaged. Our guides are great at pointing out exciting sights and explaining things in kid-friendly ways.",
+          "Yes! Kids often love this tour because there's so much to see — surfers, sea lions, waves, and more. There is one hill along the route, but no stairs, and we keep a relaxed pace. Adults are $60 and children ages 6–17 are $30; kids 5 and under are free with a paying adult. Children who are interested in the ocean, animals, or surfing will be especially engaged. Our guides are great at pointing out exciting sights and explaining things in kid-friendly ways.",
       },
       {
         question: "Can we stop at the Surfing Museum?",
@@ -710,9 +722,9 @@ export const tours: Tour[] = [
     ],
 
     seoTitle:
-      "Santa Cruz Surfing & Beach Culture Walking Tour | Walk Santa Cruz",
+      "Santa Cruz Surf Walk: History & Culture Tour | Walk Santa Cruz",
     seoDescription:
-      "Explore Santa Cruz surfing history, watch surfers at legendary Steamer Lane, spot marine wildlife, and discover beach culture on this 2-hour oceanfront walking tour. Expert guides, small groups.",
+      "Explore Santa Cruz surfing history, watch surfers at legendary Steamer Lane, spot marine wildlife, and discover beach culture on this 90-minute oceanfront walking tour. Expert guides, small groups.",
     keywords: [
       "santa cruz surf tour",
       "steamer lane tour",

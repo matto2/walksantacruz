@@ -7,7 +7,7 @@ import TourCard from "../components/TourCard.astro";
 import ReviewsCarousel from "../components/ReviewsCarousel.astro";
 import LeadMagnet from "../components/LeadMagnet.astro";
 import LeadMagnetKit from "../components/LeadMagnetKit.astro";
-import { tours, type Tour } from "../data/tours";
+import { tours, type Tour, GROUP_MINIMUM } from "../data/tours";
 import { DIRECT_BOOKING_EXPERIMENT } from "../config";
 import heroImage from "../assets/downtown_hero.jpg";
 import newHeroImage from "../assets/Hero_IMG_0299.jpg";
@@ -39,14 +39,14 @@ const loopTour = tours.find((t) => t.slug === "beach-hill-loop")!;
 
 // Direct booking experiment: cards open the FareHarbor overlay (see src/config.ts)
 const directBooking = (tour: Tour) =>
-  DIRECT_BOOKING_EXPERIMENT && !!tour.fareharborCalendarId;
+  DIRECT_BOOKING_EXPERIMENT && !!tour.fareharborCalendarId && !tour.byRequest;
 const tourCardLink = (tour: Tour) =>
   directBooking(tour)
     ? {
         href: `https://fareharbor.com/embeds/book/walksantacruz/items/${tour.fareharborCalendarId}/?full-items=yes&flow=no`,
         onclick: "return window.wscOpenBooking ? wscOpenBooking(this) : true;",
         "data-fh-item": tour.fareharborCalendarId,
-        "data-tour-name": tour.title,
+        "data-tour-name": tour.analyticsName ?? tour.title,
       }
     : { href: `/tours/${tour.slug}`, "data-astro-reload": true };
 ---
@@ -144,7 +144,7 @@ const tourCardLink = (tour: Tour) =>
             />
           </div>
           <div class={`px-6 pt-0 ${directBooking(surfTour) ? "pb-3" : "pb-6"} flex flex-col flex-1`}>
-            <h3 class="title-card">Surfing & Beach Culture Walk</h3>
+            <h3 class="title-card">{surfTour.title}</h3>
             <p class="text-muted-foreground mb-4 flex-1">
               Discover the exact spot where mainland surfing began in 1885. Led by
               a local with 45 years in the water — and designed
@@ -153,8 +153,9 @@ const tourCardLink = (tour: Tour) =>
             <ul class="text-sm text-muted-foreground space-y-1 mb-6 [&_strong]:text-foreground">
               <li><strong>Best for:</strong> surf culture and history aficionados, ocean lovers, first-time visitors</li>
               <li><strong>Duration:</strong> 90 minutes</li>
-              <li><strong>Meeting location:</strong> Ideal Bar &amp; Grill patio at the base of the Santa Cruz Wharf</li>
-              <li><strong>Pricing:</strong> $45 adults · $30 children · Kids 5 &amp; under free</li>
+              <li><strong>Schedule:</strong> {surfTour.schedule}</li>
+              <li><strong>Meeting location:</strong> {surfTour.meetingPoint.name}</li>
+              <li><strong>Pricing:</strong> {surfTour.price}</li>
             </ul>
             <span class="btn w-full text-center">Book Now</span>
           </div>
@@ -164,7 +165,7 @@ const tourCardLink = (tour: Tour) =>
             <a
               href={`/tours/${surfTour.slug}`}
               data-astro-reload
-              data-tour-name={surfTour.title}
+              data-tour-name={surfTour.analyticsName ?? surfTour.title}
               onclick="window.wscTrackTourDetails && wscTrackTourDetails(this);"
               class="text-sm text-muted-foreground underline"
             >Tour details</a>
@@ -185,7 +186,7 @@ const tourCardLink = (tour: Tour) =>
             />
           </div>
           <div class={`px-6 pt-0 ${directBooking(downtownTour) ? "pb-3" : "pb-6"} flex flex-col flex-1`}>
-            <h3 class="title-card">Heart of Downtown Santa Cruz</h3>
+            <h3 class="title-card">{downtownTour.title}</h3>
             <p class="text-muted-foreground mb-4 flex-1">
               The original Walk Santa Cruz tour. A story-rich journey through
               downtown streets, local architecture, and the history and
@@ -194,8 +195,9 @@ const tourCardLink = (tour: Tour) =>
             <ul class="text-sm text-muted-foreground space-y-1 mb-6 [&_strong]:text-foreground">
               <li><strong>Best for:</strong> first-time visitors, history and architecture fans</li>
               <li><strong>Duration:</strong> 90 minutes</li>
-              <li><strong>Meeting location:</strong> Abbott Square in downtown Santa Cruz</li>
-              <li><strong>Pricing:</strong> $45 adults · $30 children · Kids 5 &amp; under free</li>
+              <li><strong>Schedule:</strong> {downtownTour.schedule}</li>
+              <li><strong>Meeting location:</strong> {downtownTour.meetingPoint.name}</li>
+              <li><strong>Pricing:</strong> {downtownTour.price}</li>
             </ul>
             <span class="btn w-full text-center">Book Now</span>
           </div>
@@ -226,17 +228,18 @@ const tourCardLink = (tour: Tour) =>
             />
           </div>
           <div class={`px-6 pt-0 ${directBooking(loopTour) ? "pb-3" : "pb-6"} flex flex-col flex-1`}>
-            <h3 class="title-card">Beach Hill to Downtown Santa Cruz Loop</h3>
+            <h3 class="title-card">{loopTour.title}</h3>
             <p class="text-muted-foreground mb-4 flex-1">
               Beach Hill's grand historic estates plus the Victorian, Craftsman, and Art Deco streets of downtown — neighborhoods worth experiencing in a whole new way.
             </p>
             <ul class="text-sm text-muted-foreground space-y-1 mb-6 [&_strong]:text-foreground">
               <li><strong>Best for:</strong> waterfront history and spooky story lovers</li>
               <li><strong>Duration:</strong> 90 minutes</li>
-              <li><strong>Meeting location:</strong> Ideal Bar &amp; Grill patio at the base of the Santa Cruz Wharf</li>
-              <li><strong>Pricing:</strong> $45 adults · $30 children · Kids 5 &amp; under free</li>
+              <li><strong>Schedule:</strong> {loopTour.schedule}</li>
+              <li><strong>Meeting location:</strong> {loopTour.meetingPoint.name}</li>
+              <li><strong>Pricing:</strong> {loopTour.price}</li>
             </ul>
-            <span class="btn w-full text-center">Book Now</span>
+            <span class="btn w-full text-center">Request This Tour</span>
           </div>
         </a>
         {directBooking(loopTour) && (
@@ -442,6 +445,12 @@ const tourCardLink = (tour: Tour) =>
         Ready to Book?
       </h3>
       <p class="tagline">Pick a date to see available tours &amp; times</p>
+      <p class="text-muted-foreground mb-2">
+        The Surf Walk (10am) and Heart of Downtown (1pm) run Saturdays and Sundays, starting January 9, 2027. {GROUP_MINIMUM}
+      </p>
+      <p class="text-muted-foreground mb-6">
+        Beach Hill, private and corporate tours are by request: call or text <a href="tel:8312752566" class="font-semibold text-foreground">831-275-2566</a> or email <a href="mailto:hello@walksantacruz.com" class="text-primary underline">hello@walksantacruz.com</a>.
+      </p>
       <script is:inline src="https://fareharbor.com/embeds/script/calendar/walksantacruz/?fallback=simple&full-items=yes"></script>
       <script is:inline>
         window.addEventListener('unload', function() {});
